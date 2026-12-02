@@ -81,6 +81,20 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
+## 🚀 Modeli Eğitme
+
+`data/raw/heart.csv` yerindeyken proje ana klasöründe:
+
+```bash
+python src/train.py          # Lojistik Regresyon, Karar Ağacı ve Rassal Orman'ı eğitir
+python src/train.py --tune   # + GridSearchCV ile Rassal Orman hiperparametre ayarı
+```
+
+Çıktılar:
+- `reports/sonuclar.csv` → modellerin test sonuçları
+- `reports/figures/` → karmaşıklık matrisi, ROC eğrileri, özellik önemi, ağaç sayısı–doğruluk grafiği
+- `models/rassal_orman.pkl` → kaydedilmiş model
+
 ## 📅 Haftalık İlerleme
 
 | Hafta | Konu | Durum |

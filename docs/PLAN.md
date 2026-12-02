@@ -26,9 +26,10 @@ Her haftanın görevleri GitHub **Issues** olarak da açılabilir. Tamamlanan ma
 - [ ] Hatalı / sıfır değerlerin ele alınması (medyan ile doldurma vb.)
 - [ ] Kategorik değişkenlerin one-hot encoding ile dönüştürülmesi
 - [ ] Eğitim / test ayrımı (%80 / %20, `stratify` ile)
-- [ ] `src/preprocess.py` dosyasının yazılması
-- [ ] Temel modeller: Lojistik Regresyon ve tek Karar Ağacı
-- [ ] İlk Rassal Orman modeli (varsayılan parametrelerle)
+- [x] `src/preprocess.py` dosyasının yazılması
+- [x] Temel modeller: Lojistik Regresyon ve tek Karar Ağacı (`src/train.py`)
+- [x] İlk Rassal Orman modeli (`src/train.py`)
+- [ ] Gerçek veriyle eğitimin çalıştırılması ve sonuçların README'ye işlenmesi
 - [ ] Modellerin ilk karşılaştırması
 
 ## Hafta 3 — İyileştirme ve Değerlendirme
