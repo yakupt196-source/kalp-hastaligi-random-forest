@@ -1,0 +1,4 @@
+Model,Accuracy,Precision,Recall,F1,ROC-AUC
+Lojistik Regresyon,0.886,0.886,0.912,0.899,0.933
+Karar Ağacı,0.777,0.802,0.794,0.798,0.775
+Rassal Orman,0.886,0.886,0.912,0.899,0.931
