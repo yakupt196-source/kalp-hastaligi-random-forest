@@ -1,4 +1,6 @@
-# Kalp Hastalığı Tahmini — Rassal Orman (Random Forest)
+# Kalp Hastalığı Tahmini — Rassal Orman Sınıflandırma (Random Forest Classification)
+
+**Öğrenci:** Yakup Turhan · **Kategori:** Sınıflandırma · **Algoritma:** Rassal Orman Sınıflandırma
 
 Bu projede hastaların klinik verilerinden **kalp hastalığı olup olmadığını** tahmin eden bir
 **Rassal Orman Sınıflandırma (Random Forest Classification)** modeli geliştirilmektedir.
@@ -24,6 +26,10 @@ Rassal Orman, çok sayıda karar ağacının birlikte karar verdiği bir toplulu
 3. **Çoğunluk oyu:** Sınıflandırmada sonucu ağaçların çoğunluğunun verdiği karar belirler.
 
 Böylece tek bir ağacın ezberleme (overfitting) eğilimi azalır, model daha kararlı hale gelir.
+
+**Neden ölçeklendirme (scaling) gerekmez?** Karar ağaçları bir sütunu "değer < eşik" sorusuyla böler;
+sadece değerlerin **sıralaması** önemlidir, büyüklüğü değil. Bu yüzden Rassal Orman'da ölçeklendirme yapılmaz.
+Ölçeklendirme yalnızca karşılaştırma için kullanılan Lojistik Regresyon modelinde uygulanmıştır.
 
 ## 📊 Veri Seti
 
@@ -99,22 +105,73 @@ python src/train.py --tune   # + GridSearchCV ile Rassal Orman hiperparametre ay
 
 | Hafta | Konu | Durum |
 |---|---|---|
-| 1 | Repo kurulumu, veri seti, keşifsel veri analizi (EDA) | 🟡 Devam ediyor |
-| 2 | Ön işleme, temel modeller, ilk Rassal Orman | ⚪ Bekliyor |
+| 1 | Repo kurulumu, veri seti, keşifsel veri analizi (EDA) | ✅ Tamamlandı |
+| 2 | Ön işleme, temel modeller, ilk Rassal Orman | ✅ Tamamlandı |
 | 3 | Hiperparametre ayarı, değerlendirme, özellik önemi | ⚪ Bekliyor |
 | 4 | Streamlit arayüzü, raporlama, sunum | ⚪ Bekliyor |
 
 Ayrıntılı görev listesi: [docs/PLAN.md](docs/PLAN.md)
 
+## 🔍 Veri Analizi Bulguları (EDA)
+
+Ayrıntılar: [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb)
+
+- Veri seti **918 hasta** ve **12 sütundan** (6 sayısal, 5 kategorik, 1 hedef) oluşuyor. NaN değer ve tekrar eden satır yok.
+- **Hatalı değerler:** `Cholesterol` sütununda **172**, `RestingBP` sütununda **1** satırda tıbben imkânsız 0 değeri var.
+  Bu 0'ların **152'si hasta grubunda**; bu yüzden ham veride hastaların kolesterol ortalaması yanıltıcı biçimde düşük görünüyor.
+  0 değerleri eksik kabul edilip eğitim verisinin medyanı ile dolduruldu.
+- **Sınıf dengesi:** 508 hasta (%55.3), 410 sağlıklı (%44.7) → veri dengeli.
+- Hastalarda **maksimum kalp atış hızı daha düşük** (ort. 128 / 148) ve **Oldpeak daha yüksek** (ort. 1.27 / 0.41).
+- Hastalık oranı; **asemptomatik göğüs ağrısı (ASY)** olanlarda **%79**, **egzersizle anjina** olanlarda **%85**,
+  **ST_Slope = Flat** olanlarda **%83**, **ST_Slope = Up** olanlarda ise sadece **%20**.
+- Hedefle en güçlü korelasyonlar: `ST_Slope_Up` (−0.62), `ST_Slope_Flat` (+0.55), `ExerciseAngina` (+0.49), `Oldpeak` (+0.40), `MaxHR` (−0.40).
+
+![Korelasyon](reports/figures/eda_korelasyon.png)
+
+## 🔒 Veri Sızıntısının (Data Leakage) Önlenmesi
+
+- Veri, modellemeden önce **%80 eğitim / %20 test** olarak ayrıldı (`stratify` ile sınıf oranı korundu).
+- Eksik değer doldurma (medyan), one-hot encoding ve ölçeklendirme adımları bir **scikit-learn Pipeline** içinde tanımlandı.
+  Bu sayede bu adımlar **sadece eğitim verisinden öğrenilir**; test verisi modele hiçbir şekilde sızmaz.
+- Model karşılaştırması eğitim verisinde **5 katlı çapraz doğrulama** ile yapıldı; test verisi yalnızca son değerlendirmede kullanıldı.
+
 ## 📈 Sonuçlar
 
-_3. haftada doldurulacak._
+Test verisi (184 hasta) üzerindeki sonuçlar:
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---|---|---|---|---|
-| Lojistik Regresyon | – | – | – | – | – |
-| Karar Ağacı | – | – | – | – | – |
-| **Rassal Orman** | – | – | – | – | – |
+| Lojistik Regresyon | 0.886 | 0.886 | 0.912 | 0.899 | 0.933 |
+| Karar Ağacı | 0.777 | 0.802 | 0.794 | 0.798 | 0.775 |
+| **Rassal Orman** | **0.886** | **0.886** | **0.912** | **0.899** | **0.931** |
+
+### Karmaşıklık Matrisi (Rassal Orman)
+
+| | Tahmin: Sağlıklı | Tahmin: Hasta |
+|---|---|---|
+| **Gerçek: Sağlıklı** | 70 | 12 |
+| **Gerçek: Hasta** | 9 | 93 |
+
+![Karmaşıklık matrisi](reports/figures/karmasiklik_matrisi_rassal_orman.png)
+
+### Yorum
+
+- **Rassal Orman, tek Karar Ağacından yaklaşık 11 puan daha başarılı** (doğruluk %88.6 / %77.7, ROC-AUC 0.93 / 0.78).
+  Tek ağaç eğitim verisini ezberlerken, yüzlerce ağacın çoğunluk oyu bu hatayı dengeliyor.
+- Sağlık alanında en kritik metrik **Recall**'dur: Model test verisindeki 102 hastanın **93'ünü (%91.2) doğru yakaladı**,
+  9 hastayı kaçırdı. Hasta birine "sağlıklı" demek, sağlıklı birine "hasta" demekten daha tehlikeli bir hatadır.
+- Lojistik Regresyon ile benzer sonuç alınması, bu veri setindeki ilişkilerin büyük ölçüde doğrusal olduğunu gösteriyor.
+  Rassal Orman'ın avantajı; ölçeklendirme gerektirmemesi ve **özellik önemi** ile yorumlanabilir sonuç vermesi.
+- **Ağaç sayısı etkisi:** Tek ağaçla %81.5 olan doğruluk, 25 ağaçtan sonra ~%88'de sabitleniyor.
+
+![Ağaç sayısı](reports/figures/agac_sayisi_dogruluk.png)
+
+### Özellik Önemi
+
+Modelin en çok önem verdiği özellikler: **ST_Slope (Up/Flat), MaxHR, Oldpeak, ChestPainType_ASY**.
+Bu sonuç EDA'daki korelasyon bulgularıyla uyumludur.
+
+![Özellik önemi](reports/figures/ozellik_onemi.png)
 
 ## 🛠️ Kullanılan Teknolojiler
 
