@@ -2,6 +2,8 @@
 
 **Öğrenci:** Yakup Turhan · **Kategori:** Sınıflandırma · **Algoritma:** Rassal Orman Sınıflandırma
 
+🌐 **Canlı uygulama:** https://kalp-hastaligi-tahmin.streamlit.app
+
 Bu projede hastaların klinik verilerinden **kalp hastalığı olup olmadığını** tahmin eden bir
 **Rassal Orman Sınıflandırma (Random Forest Classification)** modeli geliştirilmektedir.
 Proje 4 hafta sürecek ve ilerleme her hafta bu README'de güncellenecektir.

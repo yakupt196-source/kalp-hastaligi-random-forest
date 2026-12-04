@@ -1,6 +1,6 @@
 # 4 Haftalık İş Planı
 
-Her haftanın görevleri GitHub **Issues** olarak da açılabilir. Tamamlanan maddeler işaretlenir (`[x]`).
+Tamamlanan maddeler işaretlenmiştir (`[x]`).
 
 ---
 
@@ -8,44 +8,43 @@ Her haftanın görevleri GitHub **Issues** olarak da açılabilir. Tamamlanan ma
 
 - [x] GitHub reposunun oluşturulması ve klasör yapısı
 - [x] README, `.gitignore`, `requirements.txt`
-- [ ] Sanal ortam (venv) kurulumu ve paketlerin yüklenmesi
-- [ ] Veri setinin Kaggle'dan indirilip `data/raw/heart.csv` olarak eklenmesi
-- [ ] `notebooks/01_eda.ipynb`:
-  - [ ] Verinin boyutu, sütun tipleri, ilk satırlar (`shape`, `info`, `head`)
-  - [ ] Eksik değer ve tekrar eden satır kontrolü
-  - [ ] Hedef değişkenin dağılımı (sınıf dengesi)
-  - [ ] Sayısal değişkenlerin histogramları ve kutu grafikleri (aykırı değerler)
-  - [ ] Kategorik değişkenlerin hastalık durumuna göre dağılımı
-  - [ ] Korelasyon ısı haritası
-  - [ ] Hatalı değerlerin tespiti (ör. `Cholesterol = 0`, `RestingBP = 0`)
-- [ ] Grafiklerin `reports/figures/` klasörüne kaydedilmesi
-- [ ] EDA bulgularının README'ye kısa özet olarak eklenmesi
+- [x] Sanal ortam (venv) kurulumu ve paketlerin yüklenmesi
+- [x] Veri setinin Kaggle'dan indirilip `data/raw/heart.csv` olarak eklenmesi
+- [x] `notebooks/01_eda.ipynb`:
+  - [x] Verinin boyutu, sütun tipleri, ilk satırlar (`shape`, `info`, `head`)
+  - [x] Eksik değer ve tekrar eden satır kontrolü
+  - [x] Hedef değişkenin dağılımı (sınıf dengesi)
+  - [x] Sayısal değişkenlerin histogramları ve kutu grafikleri (aykırı değerler)
+  - [x] Kategorik değişkenlerin hastalık durumuna göre dağılımı
+  - [x] Korelasyon ısı haritası
+  - [x] Hatalı değerlerin tespiti (`Cholesterol = 0`, `RestingBP = 0`)
+- [x] Grafiklerin `reports/figures/` klasörüne kaydedilmesi
+- [x] EDA bulgularının README'ye özet olarak eklenmesi
 
 ## Hafta 2 — Ön İşleme ve İlk Modeller
 
-- [ ] Hatalı / sıfır değerlerin ele alınması (medyan ile doldurma vb.)
-- [ ] Kategorik değişkenlerin one-hot encoding ile dönüştürülmesi
-- [ ] Eğitim / test ayrımı (%80 / %20, `stratify` ile)
+- [x] Hatalı / sıfır değerlerin ele alınması (eğitim verisinin medyanı ile doldurma)
+- [x] Kategorik değişkenlerin one-hot encoding ile dönüştürülmesi
+- [x] Eğitim / test ayrımı (%80 / %20, `stratify` ile)
 - [x] `src/preprocess.py` dosyasının yazılması
 - [x] Temel modeller: Lojistik Regresyon ve tek Karar Ağacı (`src/train.py`)
 - [x] İlk Rassal Orman modeli (`src/train.py`)
-- [ ] Gerçek veriyle eğitimin çalıştırılması ve sonuçların README'ye işlenmesi
-- [ ] Modellerin ilk karşılaştırması
+- [x] Gerçek veriyle eğitimin çalıştırılması ve sonuçların README'ye işlenmesi
 
 ## Hafta 3 — İyileştirme ve Değerlendirme
 
-- [ ] `GridSearchCV` + 5 katlı çapraz doğrulama ile hiperparametre ayarı
-  (`n_estimators`, `max_depth`, `max_features`, `min_samples_leaf`)
-- [ ] Metrikler: accuracy, precision, **recall**, F1, ROC-AUC
-- [ ] Karmaşıklık matrisi ve ROC eğrisi
-- [ ] Özellik önem (feature importance) grafiği
-- [ ] Ağaç sayısı – doğruluk ilişkisi grafiği
-- [ ] En iyi modelin `models/` klasörüne kaydedilmesi (`joblib`)
-- [ ] README'deki sonuç tablosunun doldurulması
+- [ ] `GridSearchCV` + 5 katlı çapraz doğrulama ile hiperparametre ayarı (`python src/train.py --tune`)
+- [x] Metrikler: accuracy, precision, **recall**, F1, ROC-AUC
+- [x] Karmaşıklık matrisi ve ROC eğrisi
+- [x] Özellik önem (feature importance) grafiği
+- [x] Ağaç sayısı – doğruluk ilişkisi grafiği
+- [x] Modelin `models/` klasörüne kaydedilmesi (`joblib`)
+- [x] README'deki sonuç tablosunun doldurulması
+- [ ] Ayar öncesi / sonrası karşılaştırmanın README'ye eklenmesi
 
 ## Hafta 4 — Uygulama ve Teslim
 
-- [ ] `app/app.py`: Streamlit ile tahmin arayüzü
-- [ ] README'nin son hali (sonuçlar, grafikler, ekran görüntüsü)
-- [ ] Kod temizliği ve yorum satırları
+- [x] `app/app.py`: Streamlit ile tahmin arayüzü (elle giriş, rastgele hasta, gerçek hasta testi)
+- [x] README'nin güncellenmesi (sonuçlar, grafikler, uygulama)
+- [x] Kod içi açıklama (yorum) satırları
 - [ ] Sunum hazırlığı
