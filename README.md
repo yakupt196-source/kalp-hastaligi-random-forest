@@ -101,16 +101,27 @@ python src/train.py --tune   # + GridSearchCV ile Rassal Orman hiperparametre ay
 - `reports/figures/` → karmaşıklık matrisi, ROC eğrileri, özellik önemi, ağaç sayısı–doğruluk grafiği
 - `models/rassal_orman.pkl` → kaydedilmiş model
 
-## 📅 Haftalık İlerleme
+
+## 🖥️ Uygulama (Streamlit)
+
+Eğitilmiş model, tarayıcıda açılan basit bir arayüzle kullanılabilir:
+
+    streamlit run app/app.py
+
+- Hasta bilgileri (yaş, tansiyon, kolesterol, göğüs ağrısı tipi vb.) elle girilebilir.
+- **🎲 Rastgele hasta oluştur:** Gerçekçi aralıklarda rastgele değerler üretir.
+- **📋 Veri setinden gerçek hasta seç:** Modelin eğitimde hiç görmediği test verisinden bir hasta seçer ve modelin tahminini **gerçek sonuçla** karşılaştırır.
+- Sonuç olarak kalp hastalığı olasılığı, risk durumu ve modelin en çok önem verdiği özellikler gösterilir.
+Ayrıntılı görev listesi: [docs/PLAN.md](docs/PLAN.md)
+
+##📅 Haftalık İlerleme
 
 | Hafta | Konu | Durum |
 |---|---|---|
 | 1 | Repo kurulumu, veri seti, keşifsel veri analizi (EDA) | ✅ Tamamlandı |
 | 2 | Ön işleme, temel modeller, ilk Rassal Orman | ✅ Tamamlandı |
 | 3 | Hiperparametre ayarı, değerlendirme, özellik önemi | ⚪ Bekliyor |
-| 4 | Streamlit arayüzü, raporlama, sunum | ⚪ Bekliyor |
-
-Ayrıntılı görev listesi: [docs/PLAN.md](docs/PLAN.md)
+| 4 | Streamlit arayüzü, raporlama, sunum | ✅ Tamamlandı |
 
 ## 🔍 Veri Analizi Bulguları (EDA)
 
