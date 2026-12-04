@@ -80,7 +80,7 @@ kalp-hastaligi-random-forest/
 ## ⚙️ Kurulum
 
 ```bash
-git clone https://github.com/yakupt196-source/kalp-hastaligi-random-forest.git
+git clone https://github.com/yakupturhan0/kalp-hastaligi-random-forest.git
 cd kalp-hastaligi-random-forest
 python -m venv venv
 # Windows: venv\Scripts\activate   |   Mac/Linux: source venv/bin/activate
