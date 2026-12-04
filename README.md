@@ -112,9 +112,11 @@ Eğitilmiş model, tarayıcıda açılan basit bir arayüzle kullanılabilir:
 - **🎲 Rastgele hasta oluştur:** Gerçekçi aralıklarda rastgele değerler üretir.
 - **📋 Veri setinden gerçek hasta seç:** Modelin eğitimde hiç görmediği test verisinden bir hasta seçer ve modelin tahminini **gerçek sonuçla** karşılaştırır.
 - Sonuç olarak kalp hastalığı olasılığı, risk durumu ve modelin en çok önem verdiği özellikler gösterilir.
+
 Ayrıntılı görev listesi: [docs/PLAN.md](docs/PLAN.md)
 
-##📅 Haftalık İlerleme
+
+## 📅 Haftalık İlerleme
 
 | Hafta | Konu | Durum |
 |---|---|---|
